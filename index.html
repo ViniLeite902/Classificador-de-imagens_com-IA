@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoVision - Reciclagem Inteligente</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="logo">♻ EcoVision</div>
+        <span class="status">● IA preparada</span>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h1>Recicle de forma inteligente.</h1>
+            <p>Utilize nossa inteligência artificial para identificar materiais e descobrir como descartá-los corretamente.</p>
+        </section>
+
+        <section class="camera-section">
+            <h2>Identifique seu material</h2>
+
+            <div class="camera-container">
+                <video id="video" autoplay playsinline></video>
+                <div id="camera-placeholder">
+                    <span>📷</span>
+                    <p>A câmera aparecerá aqui</p>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="start-camera">Iniciar câmera</button>
+                <button id="identify" disabled>Identificar material</button>
+            </div>
+
+            <p id="message"></p>
+        </section>
+
+        <section id="result" class="result-section hidden">
+            <h2>Resultado da identificação</h2>
+
+            <h3 id="material">Material</h3>
+            <p id="confidence"></p>
+
+            <div class="bin-card">
+                <h3 id="bin-name">Lixeira</h3>
+                <p id="bin-description"></p>
+            </div>
+
+            <div class="fact-card">
+                <h3>💡 Você sabia?</h3>
+                <p id="fact"></p>
+            </div>
+
+            <div class="feedback-card">
+                <h3>💬 A IA não acertou?</h3>
+
+                <p>
+                    Sua colaboração pode ajudar a melhorar o EcoVision!
+                    Envie a imagem ou compartilhe seu feedback para
+                    contribuir com a evolução da nossa inteligência artificial.
+                </p>
+
+                <button id="feedback-button">
+                    📩 Enviar imagem ou feedback
+                </button>
+
+                <small>Sua contribuição faz a diferença!</small>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>EcoVision - Tecnologia a favor do meio ambiente ♻</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
